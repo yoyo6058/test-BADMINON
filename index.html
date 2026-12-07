@@ -644,9 +644,28 @@ html.ios-device .small{font-size:16px}
 .event-card .home-action-row .btn{flex:1;min-width:0;font-size:14px}
 .event-card .home-action-row .btn-home-cancel{background:#b09771!important;border:1px solid #967A55!important;color:#FCFCFC!important}
 .event-card .home-action-row .btn-home-signup{background:#23456B!important;border:1px solid #193b5d!important;color:#FCFCFC!important}
-.event-card .home-note{font-size:14px;color:#5F6468;line-height:1.6;margin:10px 2px 0;text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px}
+.event-item{margin-bottom:14px}.event-item .event-card{margin-bottom:0}.event-item .home-note{font-size:14px;color:#5F6468;line-height:1.6;margin:8px 2px 0;text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px}
 .event-card .event-count{font-size:15px!important}
 .event-card .event-count .count-number{font-size:16px!important}
+</style>
+
+<style id="1202V1-signup-button-input-refine">
+/* 本次微調：＋1 報名沿用原有深藍色；姓名輸入框邊框加深 */
+.event-card button.btn-home-signup, .event-card .btn-home-signup.btn-full {
+  background-color: #23456B !important;
+  background-image: none !important;
+  border: 1px solid #193B5D !important;
+  color: #FCFCFC !important;
+}
+#signup .form-card .field input#signupName {
+  border: 1px solid #B8C0C8 !important;
+  background-color: #FFFFFF !important;
+  box-shadow: inset 0 1px 2px rgba(35,69,107,.06) !important;
+}
+#signup .form-card .field input#signupName:focus {
+  border-color: #23456B !important;
+  box-shadow: 0 0 0 2px rgba(35,69,107,.10) !important;
+}
 </style>
 </head>
 <body><main class="app">
@@ -710,7 +729,7 @@ function renderHomeCards(rows,counts){
   const html=(rows||[]).map(e=>{
     const d=fmtDate(e.event_date),ended=isEnded(e),limit=e.participant_limit||21,count=counts?.[e.id]?.confirmed??0,waitlistCount=counts?.[e.id]?.waitlist??0;
     const waitlistLabel=!ended&&waitlistCount>0?`<span class="waitlist-count">後補 ${waitlistCount} 人</span>`:'';
-    return `<article class="event-card${ended?' ended':''}" data-event-id="${esc(e.id)}"><div class="event-top"><div class="date"><b>${d.m}/${d.d}</b><span>週${d.w}</span></div><div class="event-main"><div class="event-title-row"><div class="event-title">${iconRacket()}${esc(e.title)}</div>${ended?`<div class="event-count"><div class="event-count-line"><span class="count-person-wrap">${iconPerson()}</span><strong class="count-number">${count}</strong><span> / ${limit} 人</span>${waitlistLabel}</div></div>`:'<span class="event-status ongoing">報名中</span>'}</div><div class="event-meta-row"><div class="event-time">${iconTime()}${time(e.start_time)}-${time(e.end_time)}</div>${ended?'<span class="event-status ended">已結束</span>':''}</div>${ended?`<div class="event-count" style="display:none"></div>`:`<div class="event-count" style="margin-top:7px"><div class="event-count-line"><span class="count-person-wrap">${iconPerson()}</span><strong class="count-number">${count}</strong><span> / ${limit} 人</span>${waitlistLabel}</div></div>`}</div></div>${ended?'':`<div class="home-action-row"><button class="btn btn-home-cancel" onclick="cancelMyRegistrationFromHome('${e.id}')">取消報名</button><button class="btn btn-list" onclick="openRosterForEvent('${e.id}')">報名名單</button></div><button class="btn btn-home-signup btn-full" style="margin-top:10px" onclick="openSignup('${e.id}')">＋1 報名</button>`}${!ended&&e.notes?`<div class="home-note">${esc(e.notes)}</div>`:''}</article>`;
+    return `<div class="event-item"><article class="event-card${ended?' ended':''}" data-event-id="${esc(e.id)}"><div class="event-top"><div class="date"><b>${d.m}/${d.d}</b><span>週${d.w}</span></div><div class="event-main"><div class="event-title-row"><div class="event-title">${iconRacket()}${esc(e.title)}</div>${ended?`<div class="event-count"><div class="event-count-line"><span class="count-person-wrap">${iconPerson()}</span><strong class="count-number">${count}</strong><span> / ${limit} 人</span>${waitlistLabel}</div></div>`:'<span class="event-status ongoing">報名中</span>'}</div><div class="event-meta-row"><div class="event-time">${iconTime()}${time(e.start_time)}-${time(e.end_time)}</div>${ended?'<span class="event-status ended">已結束</span>':''}</div>${ended?`<div class="event-count" style="display:none"></div>`:`<div class="event-count" style="margin-top:7px"><div class="event-count-line"><span class="count-person-wrap">${iconPerson()}</span><strong class="count-number">${count}</strong><span> / ${limit} 人</span>${waitlistLabel}</div></div>`}</div></div>${ended?'':`<div class="home-action-row"><button class="btn btn-home-cancel" onclick="cancelMyRegistrationFromHome('${e.id}')">取消報名</button><button class="btn btn-list" onclick="openRosterForEvent('${e.id}')">報名名單</button></div><button class="btn btn-home-signup btn-full" style="margin-top:10px" onclick="openSignup('${e.id}')">＋1 報名</button>`}</article>${!ended&&e.notes?`<div class="home-note">${esc(e.notes)}</div>`:''}</div>`;
   });
   $('eventList').innerHTML=html.join('')||'<div class="empty">目前還沒有場次<br>建立第一場羽球活動吧！</div>';
 }
