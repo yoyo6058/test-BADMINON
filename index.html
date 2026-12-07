@@ -644,7 +644,7 @@ html.ios-device .small{font-size:16px}
 .event-card .home-action-row .btn{flex:1;min-width:0;font-size:14px}
 .event-card .home-action-row .btn-home-cancel{background:#b09771!important;border:1px solid #967A55!important;color:#FCFCFC!important}
 .event-card .home-action-row .btn-home-signup{background:#23456B!important;border:1px solid #193b5d!important;color:#FCFCFC!important}
-.event-item{margin-bottom:14px}.event-item .event-card{margin-bottom:0}.event-item .home-note{font-size:14px;color:#5F6468;line-height:1.6;margin:8px 2px 0;text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px}
+.event-item{margin-bottom:14px}.event-item .event-card{margin-bottom:0}.event-item .home-note{font-size:14px;color:#5F6468;line-height:1.6;margin:12px 2px 0;text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px}
 .event-card .event-count{font-size:15px!important}
 .event-card .event-count .count-number{font-size:16px!important}
 </style>
@@ -668,11 +668,19 @@ html.ios-device .small{font-size:16px}
 }
 </style>
 
-<style id="1207V2-note-position-and-signup-height">
-/* 1207V2：首頁備註向右、向下各移 2px；＋1 報名按鈕高度 60px */
-.event-item .home-note{position:relative;left:2px;top:2px}
+<style id="1208-home-card-note-button-adjustment">
+/* 首頁微調：白色場次卡片邊框略加深、備註下移 4px、＋1 報名高度 56px */
+.event-card:not(.ended) {
+  border-color: #C8CDD3 !important;
+}
 .event-card button.btn-home-signup,
-.event-card .btn-home-signup.btn-full{height:60px!important;min-height:60px!important;box-sizing:border-box!important}
+.event-card .btn-home-signup.btn-full {
+  min-height: 56px !important;
+  height: 56px !important;
+}
+.event-item .home-note {
+  margin-top: 12px !important;
+}
 </style>
 
 </head>
@@ -1640,7 +1648,23 @@ th{height:17mm;border:1.5px solid #6F7479;background:#E7E7E7!important;font-size
 .schedule-consecutive-row>b{font-size:15px;color:#23456B;}
 .schedule-consecutive-row>small{grid-column:1 / -1;color:#737B83;font-size:12px;line-height:1.5;}
 @media(max-width:700px){.schedule-consecutive-list{grid-template-columns:1fr;}}
-</style></head><body>${pageHtml}
+</style>
+<style id="1208-home-card-note-button-adjustment">
+/* 首頁微調：白色場次卡片邊框略加深、備註下移 4px、＋1 報名高度 56px */
+.event-card:not(.ended) {
+  border-color: #C8CDD3 !important;
+}
+.event-card button.btn-home-signup,
+.event-card .btn-home-signup.btn-full {
+  min-height: 56px !important;
+  height: 56px !important;
+}
+.event-item .home-note {
+  margin-top: 12px !important;
+}
+</style>
+
+</head><body>${pageHtml}
 <style id="1003-workF-final">
 /* 工作版G：場地顏色與高低混搭總級數平衡 */
 /* 1/2/3號場：統一 #5F6468、粗體；姓名維持原色且不加粗 */
